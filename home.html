@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ThriftZone - Buy & Sell</title>
+  <link rel="stylesheet" href="{% static 'market/style.css' %}">
+</head>
+<body>
+  <h1>Welcome to ThriftZone 🛍️</h1>
+  <p>Buy and sell second-hand items easily.</p>
+
+  <h2>Available Items</h2>
+  {% for item in items %}
+    <div class="product">
+      <h3>{{ item.name }}</h3>
+      <p>Price: {{ item.price }} PKR</p>
+      <img src="{{ item.image.url }}" alt="{{ item.name }}">
+      {% if not item.is_sold %}
+        <button>Buy Now</button>
+      {% else %}
+        <p>Sold</p>
+      {% endif %}
+    </div>
+  {% endfor %}
+</body>
+</html>
